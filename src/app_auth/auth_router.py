@@ -35,7 +35,7 @@ async def register(data: Register, session: AsyncSession = Depends(get_session))
     session.add(session_data)
     await session.commit()
 
-    send_message.delay(data.email, data.user_name)
+    # send_message.delay(data.email, data.user_name)
 
     user_data.pop("password")
 

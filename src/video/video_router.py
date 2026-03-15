@@ -68,7 +68,7 @@ async def return_all_video(session: AsyncSession = Depends(get_session)):
 
 
 @video_router.get("/return/{channel_id}")
-async def return_all_video(channel_id: uuid.UUID, session: AsyncSession = Depends(get_session)):
+async def return_all_video_channel(channel_id: uuid.UUID, session: AsyncSession = Depends(get_session)):
 
     videos = await session.scalars(select(Video).where(Video.channel_id == channel_id))
 
